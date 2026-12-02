@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fa">
+<meta name="apple-mobile-web-app-title" content="QR解析">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>QRコード解析</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172233;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif}main{max-width:540px;margin:auto;padding:24px 16px calc(32px + env(safe-area-inset-bottom))}h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:0 0 12px}p{margin:8px 0}section{background:#fff;border:1px solid #dce3ed;border-radius:18px;padding:18px;margin:16px 0;min-width:0}button,a.action{font:inherit;font-weight:600;min-height:52px;border:1px solid #b7c4d5;border-radius:12px;padding:12px 14px;background:#fff;color:#153d72;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;width:100%;cursor:pointer;touch-action:manipulation}button.primary{background:#1654a3;color:#fff;border-color:#1654a3}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #3179dc;outline-offset:3px}.stack{display:grid;gap:10px}.muted{color:#506075;font-size:14px}.privacy{font-size:13px;color:#506075}.preview{display:block;max-width:100%;max-height:260px;margin:12px auto;object-fit:contain;border-radius:10px}textarea{font:inherit;color:inherit;display:block;width:100%;min-height:96px;resize:vertical;padding:12px;border:1px solid #aab7c8;border-radius:10px;overflow-wrap:anywhere;word-break:break-all;background:#f8fafc}#status{overflow-wrap:anywhere;white-space:pre-wrap}#status[data-error="true"]{color:#a12822}#kind{font-size:14px;font-weight:600}#host{overflow-wrap:anywhere;word-break:break-all}[hidden]{display:none!important}
+</style>
+<script defer src="vendor/jsQR.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body><main>
+<header><h1>QRコード解析</h1><p class="muted">画像からQRコードの内容を取り出します。</p></header>
+<section aria-labelledby="select-title"><h2 id="select-title">1. 画像を選ぶ</h2>
+<div class="stack"><button type="button" class="primary" id="pick">写真・スクリーンショットを選択</button><button type="button" id="camera">カメラで撮影</button></div>
+<input type="file" id="file" accept="image/*" hidden><input type="file" id="capture" accept="image/*" capture="environment" hidden>
+<img class="preview" id="preview" alt="選択した画像のプレビュー" hidden>
+<p id="status" role="status" aria-live="polite">画像を選ぶと自動で解析します。</p></section>
+<section id="result" aria-labelledby="result-title" hidden><h2 id="result-title">2. 読み取り結果</h2><p id="kind"></p><p id="host" class="muted" hidden></p><label for="value" class="muted">QRコードの内容</label><textarea id="value" readonly rows="4" spellcheck="false" autocapitalize="off"></textarea>
+<div class="stack" style="margin-top:12px"><button type="button" id="copy" class="primary">コピー</button><a class="action" id="open" target="_blank" rel="noopener noreferrer" hidden>URLを開く</a><button type="button" id="share">共有</button><button type="button" id="reset">別の画像を読み取る</button></div>
+<p id="action-status" role="status" aria-live="polite"></p></section>
+<p class="privacy">画像・読み取り結果は端末内で処理します。URLは自動で開きません。リンク先を確認してから開いてください。</p><noscript>JavaScriptを有効にしてください。</noscript>
+</main></body></html>
